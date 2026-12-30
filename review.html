@@ -27,7 +27,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="theme-color" content="#FFF297">
 <title>참여기업·인턴 이야기 | 서울영커리언스 인턴십</title>
 <meta name="description" content="서울영커리언스 인턴십에 함께한 참여기업과 인턴의 기록. 기업이 맡긴 일, 인턴이 해낸 일, 언론에 소개된 참여기업 사례와 인턴 인터뷰·현장 숏폼을 모았습니다.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://xn--oy2b19kw7abzfnkr0bp79a.kr/review.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="참여기업·인턴 이야기 | 서울영커리언스 인턴십">
@@ -211,11 +211,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="filt" aria-label="직무 필터"><div class="wrap" id="chips"></div></nav>
 
 <main>
-  <section class="sec" id="cases">
+  <section class="sec" id="reviews">
     <div class="wrap">
-      <div class="sh"><div><h2>인턴십으로 남긴 성과</h2><p>채용 전환, 성과 지표처럼 인턴십이 실제 결과로 이어진 사례만 모았습니다.</p></div></div>
-      <div class="grid3" id="csg"></div>
-      <button class="lnk" type="button" id="csm" aria-controls="csg"></button>
+      <div class="sh"><div><h2>인턴들의 한 학기</h2><p>현장에서 일한 인턴들이 직접 전하는 이야기입니다.</p></div></div>
+      <div class="grid3" id="rvg"></div>
+      <button class="lnk" type="button" id="rvm" aria-controls="rvg"></button>
     </div>
   </section>
 
@@ -227,20 +227,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <section class="sec" id="reviews">
+  <section class="sec" id="cases">
     <div class="wrap">
-      <div class="sh"><div><h2>인턴들의 한 학기</h2><p>현장에서 일한 인턴들이 직접 전하는 이야기입니다.</p></div></div>
-      <div class="grid3" id="rvg"></div>
-      <button class="lnk" type="button" id="rvm" aria-controls="rvg"></button>
+      <div class="sh"><div><h2>인턴십으로 남긴 성과</h2><p>채용 전환, 성과 지표처럼 인턴십이 실제 결과로 이어진 사례만 모았습니다.</p></div></div>
+      <div class="grid3" id="csg"></div>
+      <button class="lnk" type="button" id="csm" aria-controls="csg"></button>
     </div>
   </section>
 
   <section class="cta">
     <div class="wrap ctag">
       <div class="cimg"><img id="ctaImg" alt="직장인 선배와 대학생 인턴이 하이파이브하는 3D 일러스트"></div>
-      <div><h2>2027 서울영커리언스,<br>다음 이야기를 <b>함께 쓸 기업</b>을 기다립니다</h2>
-        <p>참여기업 모집 일정과 신청 방법은 모집 안내 페이지에서 확인하실 수 있습니다.</p>
-      <a class="cbtn" id="corpCta" href="https://참여기업.서울영커리언스.kr/" target="_blank" rel="noopener">참여기업 모집 안내 →</a></div>
+      <div><h2>2027 서울영커리언스,<br>다음 이야기의 <b>주인공</b>을 기다립니다</h2>
+        <p>1학기 참여자를 모집합니다. 신청은 2027년 1월 4일(월) 10시부터 1월 22일(금) 17시까지입니다.</p>
+      <a class="cbtn" id="applyCta" href="index.html">인턴십 신청 바로가기 →</a></div>
     </div>
   </section>
 </main>
@@ -470,7 +470,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-open]');if
 document.getElementById('mx').onclick=close;
 mod.addEventListener('click',e=>{if(e.target===mod)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mod.classList.contains('on'))close()});
-document.getElementById('corpCta').addEventListener('click',()=>{if(window.gaEvent)gaEvent('corp_cta_click',{from:'review'})});
+document.getElementById('applyCta').addEventListener('click',()=>{if(window.gaEvent)gaEvent('apply_click',{cta_location:'review'})});
 
 /* 기존 딥링크 유지: review.html?r=<id> → 해당 후기 열기 */
 try{const p=new URLSearchParams(location.search).get('r');if(p&&all.some(x=>x.id===p)){const el=document.querySelector(`[data-open="${p}"]`);if(el){FOLD.rvg.open=true;apply('전체');el.closest('article').scrollIntoView({block:'center'})}open(p)}}catch(e){}
