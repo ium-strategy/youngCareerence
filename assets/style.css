@@ -6,7 +6,7 @@ img{display:block;height:auto}
 .pc{width:1440px}.mo{width:390px}
 .row{display:flex}.col{display:flex;flex-direction:column}
 p{text-wrap:pretty}
-h2{font-size:52px;font-weight:700;line-height:1.28;letter-spacing:-.035em}.mo h2{font-size:30px}
+h2{font-size:44px;font-weight:700;line-height:1.28;letter-spacing:-.035em}.mo h2{font-size:30px}
 h3{font-weight:700;letter-spacing:-.025em;line-height:1.35}
 .g{color:#5C6068}.p{color:#17181C}.b{font-weight:700}
 .sec{position:relative;padding:136px 120px 136px 208px}.mo .sec{padding:76px 20px 76px 48px}
