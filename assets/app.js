@@ -5,7 +5,7 @@ var $=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},box
 function now(){return new Date()}
 function show(h){document.getElementById('boxin').innerHTML=h;if(!box.open)box.showModal()}
 function mobile(){return innerWidth<1024}
-function track(n,p){if(typeof gtag=='function'){gtag('event',n,p||{});if(n=='apply_click')gtag('event','conversion',{send_to:'AW-18252347379/9mn2CKvu18QcEPPvsv9D'})}}
+function track(n,p){if(typeof gtag=='function'){gtag('event',n,p||{});if(n=='apply_click'&&now()>=OPEN&&now()<END)gtag('event','conversion',{send_to:'AW-18252347379/9mn2CKvu18QcEPPvsv9D'})}}
 /* 남은 시간 */
 function tick(){var n=now(),t=n<OPEN?OPEN:END,l=n<OPEN?'신청 시작까지':n<END?'신청 마감까지':'신청이 마감됐어요',s=Math.max(0,Math.floor((t-n)/1000)),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60,label:l};
 $('[data-t]').forEach(function(e){var k=e.dataset.t,x=k=='label'?l:String(v[k]).padStart(2,'0');if(e.textContent!=x)e.textContent=x})}
@@ -15,20 +15,20 @@ var chatReady=false;
 (function(){var w=window;if(w.ChannelIO)return;var ch=function(){ch.c(arguments)};ch.q=[];ch.c=function(a){ch.q.push(a)};w.ChannelIO=ch;var s=document.createElement('script');s.async=true;s.src='https://cdn.channel.io/plugin/ch-plugin-web.js';document.head.appendChild(s);
 ch('boot',{pluginKey:'2ce74c27-613d-4bfa-baa1-77dd5af82350',hideChannelButtonOnBoot:true},function(e){chatReady=!e})})();
 var A={
-apply:function(e){track('apply_click');var n=now();if(n>=OPEN&&n<END)return true;
+apply:function(e){var w=e.closest('section[id],dialog,header,[id]');track('apply_click',{cta_location:(w&&w.id||'page').replace(/^m-/,'')});var n=now();if(n>=OPEN&&n<END)return true;
  if(n<OPEN)show('<h3>신청은 1월 4일(월) 10시에 열려요</h3><p>신청할 때 청년몽땅정보통 회원가입이 꼭 필요해요. 미리 가입해 두면 바로 신청할 수 있어요.</p><div class="acts"><a class="btn" href="'+APPLY+'" target="_blank" rel="noopener">청년몽땅정보통 가기</a></div>');
  else show('<h3>1학기 신청이 마감됐어요</h3><p>관심 가져 주셔서 고마워요.</p>')},
 chat:function(){track('chat_click');if(chatReady){window.ChannelIO('showMessenger');return}
  show('<h3>채팅을 불러오지 못했어요</h3><p>전화나 이메일로 물어보셔도 돼요.<br>02-734-1626, 1628<br>seoulyoung@ccei.kr</p><div class="acts"><a class="btn" href="tel:02-734-1626">전화하기</a></div>')},
 notice:function(){show('<h3>모집공고문을 준비하고 있어요</h3><p>공고문이 확정되면 여기에서 PDF와 HWP로 받을 수 있어요.</p>')},
-co:function(e){var c=CO.filter(function(x){return x[0]==e.dataset.k})[0],j=c[5];track('company_click',{company:c[1]});show('<img src="assets/logos/'+c[0]+'.webp" alt="" style="width:'+c[2]/2+'px;height:auto;display:block;margin-bottom:20px"><h3>'+c[1]+'</h3>'+(j.length?'<h4>모집 직무</h4><ul>'+j.map(function(x){return '<li>'+x[0]+' '+x[1]+'명</li>'}).join('')+'</ul>':'<p>모집 직무와 인원은 곧 공개돼요.</p>')+'<div class="acts"><a class="btn" data-act="apply" href="'+APPLY+'" target="_blank" rel="noopener">지금 신청하기</a></div>')},
+co:function(e){var c=CO.filter(function(x){return x[0]==e.dataset.k})[0],j=c[5];track('company_modal_open',{company_id:c[0],company_name:c[1]});show('<img src="assets/logos/'+c[0]+'.webp" alt="" style="width:'+c[2]/2+'px;height:auto;display:block;margin-bottom:20px"><h3>'+c[1]+'</h3>'+(j.length?'<h4>모집 직무</h4><ul>'+j.map(function(x){return '<li>'+x[0]+' '+x[1]+'명</li>'}).join('')+'</ul>':'<p>모집 직무와 인원은 곧 공개돼요.</p>')+'<div class="acts"><a class="btn" data-act="apply" href="'+APPLY+'" target="_blank" rel="noopener">지금 신청하기</a></div>')},
 more:function(){lim+=24;list()},
 job:function(e){show('<h3>'+e.dataset.job+'</h3><p>이 직무를 모집하는 기업은 곧 공개돼요.</p><div class="acts"><a class="btn" href="companies.html#'+encodeURIComponent(e.dataset.job)+'">참여기업 보기</a></div>')},
 schools:function(){var f=function(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};show('<h3>참여대학 41개교</h3><h4>서울</h4>'+f(SEOUL)+'<h4>경기·인천</h4>'+f(GG))},
 menu:function(){menu.showModal()},
 nav:function(e){var t=document.getElementById((mobile()?'m-':'')+e.dataset.to);if(menu.open)menu.close();if(!t)return true;var h=document.querySelector(mobile()?'.root.mo .head':'.root.pc .head').getBoundingClientRect().height;scrollTo({top:t.getBoundingClientRect().top+scrollY-h+1})},
 top:function(){scrollTo({top:0})},
-share:function(){var d={title:document.title,url:location.href.split('#')[0]};if(navigator.share){navigator.share(d).catch(function(){});return}
+share:function(){track('share_click');var d={title:document.title,url:location.href.split('#')[0]};if(navigator.share){navigator.share(d).catch(function(){});return}
  var ok=function(){show('<h3>주소를 복사했어요</h3><p>친구에게 붙여넣어 보내 주세요.</p>')},no=function(){show('<h3>이 주소를 복사해 보내 주세요</h3><p style="word-break:break-all">'+d.url.replace(/[<&]/g,'')+'</p>')};if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(ok,no);else no()},
 chip:function(e){pick(e.dataset.chip)}};
 var lim=24,job='',word='',tpl=$('[data-list]').map(function(g){return g.firstElementChild});
