@@ -21,7 +21,8 @@ apply:function(e){track('apply_click');var n=now();if(n>=OPEN&&n<END)return true
 chat:function(){track('chat_click');if(chatReady){window.ChannelIO('showMessenger');return}
  show('<h3>채팅을 불러오지 못했어요</h3><p>전화나 이메일로 물어보셔도 돼요.<br>02-734-1626, 1628<br>seoulyoung@ccei.kr</p><div class="acts"><a class="btn" href="tel:02-734-1626">전화하기</a></div>')},
 notice:function(){show('<h3>모집공고문을 준비하고 있어요</h3><p>공고문이 확정되면 여기에서 PDF와 HWP로 받을 수 있어요.</p>')},
-soon:function(){show('<h3>기업 정보를 준비하고 있어요</h3><p>참여기업의 모집 직무와 하는 일은 1월 4일(월) 18시까지 차례로 올라와요.</p>')},
+co:function(e){var c=CO.filter(function(x){return x[0]==e.dataset.k})[0],j=c[5];track('company_click',{company:c[1]});show('<img src="assets/logos/'+c[0]+'.webp" alt="" style="width:'+c[2]/2+'px;height:auto;display:block;margin-bottom:20px"><h3>'+c[1]+'</h3>'+(j.length?'<h4>모집 직무</h4><ul>'+j.map(function(x){return '<li>'+x[0]+' '+x[1]+'명</li>'}).join('')+'</ul>':'<p>모집 직무와 인원은 <span style="white-space:nowrap">1월 4일(월)에</span> 공개돼요.</p>')+'<div class="acts"><a class="btn" data-act="apply" href="'+APPLY+'" target="_blank" rel="noopener">지금 신청하기</a></div>')},
+more:function(){lim+=24;list()},
 job:function(e){show('<h3>'+e.dataset.job+'</h3><p>이 직무를 모집하는 기업은 1월 4일(월) 18시까지 차례로 올라와요.</p><div class="acts"><a class="btn" href="companies.html#'+encodeURIComponent(e.dataset.job)+'">참여기업 보기</a></div>')},
 schools:function(){var f=function(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};show('<h3>참여대학 41개교</h3><h4>서울</h4>'+f(SEOUL)+'<h4>경기·인천</h4>'+f(GG))},
 menu:function(){menu.showModal()},
@@ -30,12 +31,21 @@ top:function(){scrollTo({top:0})},
 share:function(){var d={title:document.title,url:location.href.split('#')[0]};if(navigator.share){navigator.share(d).catch(function(){});return}
  var ok=function(){show('<h3>주소를 복사했어요</h3><p>친구에게 붙여넣어 보내 주세요.</p>')},no=function(){show('<h3>이 주소를 복사해 보내 주세요</h3><p style="word-break:break-all">'+d.url.replace(/[<&]/g,'')+'</p>')};if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(ok,no);else no()},
 chip:function(e){pick(e.dataset.chip)}};
-function pick(c){$('[data-chip]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.chip==c))})}
+var lim=24,job='',word='',tpl=$('[data-list]').map(function(g){return g.firstElementChild});
+function pick(c){$('[data-chip]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.chip==c))});job=c.indexOf('전체')==0?'':c;lim=24;list()}
 if($('[data-chip]').length&&location.hash){try{var c=decodeURIComponent(location.hash.slice(1));if($('[data-chip]').some(function(x){return x.dataset.chip==c}))pick(c)}catch(e){}}
 document.addEventListener('click',function(ev){var c=ev.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
  if(ev.target.tagName=='DIALOG'){ev.target.close();return}
  var e=ev.target.closest('[data-act]');if(e&&A[e.dataset.act]&&A[e.dataset.act](e)!==true)ev.preventDefault()});
-$('[data-in=co]').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key=='Enter')A.soon()})});
+/* 참여기업 찾기 */
+function sq(s){return s.toLowerCase().replace(/주식회사|\(주\)|[\s().,&·-]/g,'')}
+function line(c){if(!c[5].length)return '직무·인원 1. 4. 공개';return c[5].map(function(x){return x[0]}).join(', ')+', '+c[5].reduce(function(a,x){return a+x[1]},0)+'명'}
+function list(){var q=sq(word),r=CO.filter(function(c){return(!q||sq(c[1]).indexOf(q)>=0||sq(c[4]).indexOf(q)>=0)&&(!job||c[5].some(function(x){return x[0]==job}))});
+ $('[data-list]').forEach(function(g,i){var z=g.closest('.mo')?.37:.5;g.textContent='';r.slice(0,lim).forEach(function(c){var e=tpl[i].cloneNode(true),m=e.querySelector('img'),d=e.children;e.dataset.k=c[0];m.src='assets/logos/'+c[0]+'.webp';m.alt='';m.loading='lazy';m.width=Math.round(c[2]*z);m.height=Math.round(c[3]*z);m.style.width=m.width+'px';m.style.height=m.height+'px';d[1].textContent=c[1];d[2].textContent=line(c);g.appendChild(e)})});
+ $('[data-cnt]').forEach(function(e){e.textContent=q||job?(r.length?'찾은 기업 '+r.length+'곳':'찾는 기업이 없어요. 아직 올라오지 않은 기업일 수 있어요.'):''});
+ $('[data-act=more]').forEach(function(e){e.hidden=r.length<=lim})}
+$('[data-in=co]').forEach(function(i){i.addEventListener('input',function(){word=i.value;lim=24;list()});i.addEventListener('keydown',function(e){if(e.key=='Enter')i.blur()})});
+if(tpl.length)list();
 /* 우리 학교 찾기 */
 var AL={'서울과기대':'서울과학기술대학교','한국외대':'한국외국어대학교','외대':'한국외국어대학교','이대':'이화여자대학교','숙대':'숙명여자대학교','고대':'고려대학교','시립대':'서울시립대학교','에리카':'한양대학교(ERICA)','항공대':'한국항공대학교','한국공대':'한국공학대학교','차의대':'차의과학대학교','홍대':'홍익대학교','건대':'건국대학교','중대':'중앙대학교'};
 function norm(s){return s.replace(/\s/g,'').toLowerCase().replace(/여대/,'여자대').replace(/대학교?|대$/g,'')}
