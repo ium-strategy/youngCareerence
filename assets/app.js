@@ -28,7 +28,9 @@ schools:function(){var f=function(a){return '<ul>'+a.map(function(x){return '<li
 menu:function(){menu.showModal()},
 nav:function(e){var t=document.getElementById((mobile()?'m-':'')+e.dataset.to);if(menu.open)menu.close();if(!t)return true;var h=document.querySelector(mobile()?'.root.mo .head':'.root.pc .head').getBoundingClientRect().height;scrollTo({top:t.getBoundingClientRect().top+scrollY-h+1})},
 top:function(){scrollTo({top:0})},
-share:function(){track('share_click');var d={title:document.title,url:location.href.split('#')[0]};if(navigator.share){navigator.share(d).catch(function(){});return}
+share:function(){track('share_click');var d={title:document.title,url:location.href.split('#')[0]},og=function(n){var m=document.querySelector('meta[property="og:'+n+'"]');return m?m.content:''};
+ if(location.hostname=='xn--oy2b19kw7abzfnkr0bp79a.kr'&&window.Kakao)try{if(!Kakao.isInitialized())Kakao.init('defd5cb4e17b9a9221e7e12a892e70a2');var u=og('url'),k={mobileWebUrl:u,webUrl:u};Kakao.Share.sendDefault({objectType:'feed',content:{title:og('title'),description:og('description'),imageUrl:og('image'),imageWidth:1200,imageHeight:630,link:k},buttons:[{title:'자세히 보고 신청하기',link:k}]});return}catch(e){}
+ if(navigator.share){navigator.share(d).catch(function(){});return}
  var ok=function(){show('<h3>주소를 복사했어요</h3><p>친구에게 붙여넣어 보내 주세요.</p>')},no=function(){show('<h3>이 주소를 복사해 보내 주세요</h3><p style="word-break:break-all">'+d.url.replace(/[<&]/g,'')+'</p>')};if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(ok,no);else no()},
 chip:function(e){pick(e.dataset.chip)}};
 var lim=24,job='',word='',tpl=$('[data-list]').map(function(g){return g.firstElementChild});
