@@ -5,7 +5,7 @@ var $=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},box
 function now(){return new Date()}
 function show(h){document.getElementById('boxin').innerHTML=h;if(!box.open)box.showModal()}
 function mobile(){return innerWidth<1024}
-function track(n,p){(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},p||{}))}
+function track(n,p){if(typeof gtag=='function'){gtag('event',n,p||{});if(n=='apply_click')gtag('event','conversion',{send_to:'AW-18252347379/9mn2CKvu18QcEPPvsv9D'})}}
 /* 남은 시간 */
 function tick(){var n=now(),t=n<OPEN?OPEN:END,l=n<OPEN?'신청 시작까지':n<END?'신청 마감까지':'신청이 마감됐어요',s=Math.max(0,Math.floor((t-n)/1000)),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60,label:l};
 $('[data-t]').forEach(function(e){var k=e.dataset.t,x=k=='label'?l:String(v[k]).padStart(2,'0');if(e.textContent!=x)e.textContent=x})}
