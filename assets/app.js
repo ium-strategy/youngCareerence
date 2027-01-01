@@ -50,9 +50,9 @@ if(tpl.length)list();
 var AL={'서울과기대':'서울과학기술대학교','한국외대':'한국외국어대학교','외대':'한국외국어대학교','이대':'이화여자대학교','숙대':'숙명여자대학교','고대':'고려대학교','시립대':'서울시립대학교','에리카':'한양대학교(ERICA)','항공대':'한국항공대학교','한국공대':'한국공학대학교','차의대':'차의과학대학교','홍대':'홍익대학교','건대':'건국대학교','중대':'중앙대학교'};
 function norm(s){return s.replace(/\s/g,'').toLowerCase().replace(/여대/,'여자대').replace(/대학교?|대$/g,'')}
 function find(q){if(!q)return null;var all=SEOUL.concat(GG),a=AL[q.replace(/\s|학교$/g,'')];if(a)return[a];var ex=all.filter(function(x){return x==q});if(ex.length)return ex;var n=norm(q);if(n.length<2)return n?undefined:null;var same=all.filter(function(x){return norm(x.replace(/\(.*/,''))==n});if(same.length)return same;if(/대(학교)?$/.test(q))return[];return all.filter(function(x){return norm(x).indexOf(n)==0||x.toLowerCase().indexOf(q.toLowerCase())>=0})}
-$('[data-in=school]').forEach(function(i){var f=i.closest('.finder'),R={};$('[data-res]',f).forEach(function(e){R[e.dataset.res]=e});var h=R.i.querySelector('h3'),p=R.i.querySelector('p'),h0=h.textContent,p0=p.textContent;
+$('[data-in=school]').forEach(function(i){var f=i.closest('.finder'),R={};$('[data-res]',f).forEach(function(e){R[e.dataset.res]=e});var h=R.i.querySelector('h3'),p=R.i.querySelector('p'),h0=h.textContent,p0=p.innerHTML;
  function put(k){for(var x in R)R[x].hidden=x!=k}
- function run(){var q=i.value.trim(),r=find(q);h.textContent=h0;p.textContent=p0;if(r==null)return put('i');
+ function run(){var q=i.value.trim(),r=find(q);h.textContent=h0;p.innerHTML=p0;if(r==null)return put('i');
   if(!r.length)return put('2');
   if(r.length>1){h.textContent='어느 학교인가요?';p.innerHTML=r.map(function(x){return '<button type="button" data-pick="'+x+'" style="display:block;padding:4px 0;text-decoration:underline">'+x+'</button>'}).join('');return put('i')}
   var s=r[0],k=TWO.indexOf(s)>=0?'1':SEOUL.indexOf(s)>=0?'0':'1';R[k].querySelector('h3').textContent=s+', 참여대학이에요';
