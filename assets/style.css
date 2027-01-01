@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .mo .hero{height:340px;width:780px;margin-left:-195px;background-size:1665px 340px}
 .full{clip-path:inset(0 -100vmax)}
 a.btn,button.btn,[data-act=apply]{transition:filter .15s}a.btn:hover,button.btn:hover,[data-act=apply]:hover{filter:brightness(.96)}
-button.co{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}button.co:hover{border-color:#D63A50!important}button.co img{flex:none}button.co>.b{overflow-wrap:anywhere}[data-cnt]:empty{margin:0!important}button.btn{border:0}button.btn.w,a.btn.w{border:1px solid #B9BBC3}
+button.clogo{padding:0;transition:border-color .15s}button.clogo:hover,button.clogo:focus-visible{border-color:#D63A50!important}button.co{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}button.co:hover{border-color:#D63A50!important}button.co img{flex:none}button.co>.b{overflow-wrap:anywhere}[data-cnt]:empty{margin:0!important}button.btn{border:0}button.btn.w,a.btn.w{border:1px solid #B9BBC3}
 :focus-visible{outline:3px solid #D63A50;outline-offset:3px}
 .job{cursor:pointer}.job:hover .b{color:#D63A50!important}
 .burger{display:flex;padding:10px;margin:-10px}
